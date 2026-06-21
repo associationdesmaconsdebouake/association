@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>AMB - Association des Maçons de Bouaké</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Courier New", Courier, monospace; background: #fff; }
+
+   .top-banner { background: #FFB366; text-align: center; padding: 10px; font-weight: bold; font-size: 18px; border: 2px solid #000; }
+
+   .layout { display: flex; min-height: 80vh; flex-wrap: wrap; }
+
+   .sidebar-left { width: 150px; background: #00BFFF; padding: 20px 5px; border: 2px solid #000; flex-shrink: 0; }
+   .sidebar-left a { display: block; background: #00BFFF; color: #FFFF00; text-align: center; padding: 10px; margin-bottom: 15px; font-weight: bold; text-decoration: none; cursor: pointer; }
+   .sidebar-left a:hover,.sidebar-left a.active { background: #0080FF; color: #fff; }
+
+   .content { flex: 1; min-width: 300px; padding: 0; border: 2px solid #000; border-left: none; border-right: none; }
+   .content-header { background: #000; color: #FFFF00; text-align: center; padding: 5px; font-weight: bold; }
+   .content-body { padding: 20px; text-align: justify; line-height: 1.8; background: #fff; }
+   .content-body p { margin-bottom: 10px; }
+   .content-body img { width: 100%; max-height: 250px; object-fit: cover; background: #2F4F7F; margin-top: 20px; display: block; }
+
+   .sidebar-right { width: 180px; background: #00BFFF; padding: 10px 5px; border: 2px solid #000; text-align: center; flex-shrink: 0; }
+   .sidebar-right h3 { background: #FFFF00; color: #000; padding: 5px; margin-bottom: 10px; font-size: 16px; }
+   .partner-box { background: #fff; color: #000; padding: 8px; margin-bottom: 10px; border: 1px solid #000; border-radius: 4px; }
+   .partner-box p { font-size: 12px; font-weight: bold; margin-bottom: 5px; line-height: 1.3; }
+   .partner-box img { width: 100%; height: 60px; object-fit: contain; background: #f0f0f0; border: 1px solid #ccc; }
+
+    footer { background: #222; color: #fff; text-align: center; padding: 10px; border: 2px solid #000; }
+
+   .page { display: none; }
+   .page.active { display: block; }
+   .simple-page { padding: 40px; min-height: 70vh; }
+   .simple-page h2 { background: #000; color: #FFFF00; text-align: center; padding: 5px; margin-bottom: 20px; }
+
+   .prestations { margin-top: 20px; font-size: 16px; }
+   .prestations p { margin-bottom: 8px; }
+   .prestations.item { color: #D32F2F; font-weight: bold; margin-left: 20px; }
+   .prestations.item::before { content: "F "; color: #000; font-weight: normal; }
+
+   .contact-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 16px; font-family: Arial, sans-serif; }
+   .contact-table th { background: #1E5FA7; color: #FFD700; border: 2px solid #000; padding: 12px; text-align: left; font-weight: bold; }
+   .contact-table td { border: 2px solid #000; padding: 12px; vertical-align: top; font-weight: bold; line-height: 1.8; }
+
+   .membre-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 15px; }
+   .membre-table th { background: #1E5FA7; color: #FFD700; border: 2px solid #000; padding: 10px; text-align: center; }
+   .membre-table td { border: 2px solid #000; padding: 8px; text-align: center; vertical-align: middle; }
+   .photo-membre { width: 50px; height: 50px; object-fit: cover; border-radius: 50%; border: 2px solid #1E5FA7; }
+
+   .btn { padding: 10px 20px; background: #000; color: #FFFF00; border: none; cursor: pointer; font-weight: bold; margin-top: 15px; margin-right: 10px; }
+   .btn:hover { background: #333; }
+   .btn-vert { background: #2E7D32; }
+   .btn-rouge { background: #C62828; }
+   .btn-bleu { background: #1565C0; }
+
+   .error { color: red; font-weight: bold; margin-top: 10px; display: none; }
+   .success { color: green; font-weight: bold; margin-top: 10px; display: none; }
+   .welcome { background: #1E5FA7; color: #FFD700; padding: 10px; text-align: center; font-weight: bold; margin-bottom: 20px; border: 2px solid #000; }
+
+   .form-ajout { background: #f5f5f5; border: 2px solid #000; padding: 20px; margin-top: 20px; display: none; }
+   .form-ajout h3 { background: #000; color: #FFFF00; padding: 5px; text-align: center; margin-bottom: 15px; }
+   .preview-photo { width: 80px; height: 80px; object-fit: cover; border-radius: 50%; border: 2px solid #000; margin: 10px auto; display: none; }
+
+   .liste-comptes { background: #f9f9f9; border: 2px solid #000; padding: 20px; margin-top: 20px; display: none; }
+   .liste-comptes h3 { background: #000; color: #FFFF00; padding: 5px; text-align: center; margin-bottom: 15px; }
+   .compte-item { background: #fff; border: 1px solid #ccc; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+   .btn-suppr { padding: 5px 10px; background: #C62828; color: #fff; border: none; cursor: pointer; font-size: 12px; }
+
+    @media (max-width: 900px) {
+     .layout { flex-direction: column; }
+     .sidebar-left,.sidebar-right { width: 100%; border-left: 2px solid #000; border-right: 2px solid #000; }
+     .contact-table,.membre-table { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-banner">
+    BIENVENUE SUR LA PLATEFORME DE ASSOCIATION DES MAÇONS DE BOUAKE ( A.M.B )
+  </div>
+
+  <div class="layout">
+
+    <div class="sidebar-left">
+      <a onclick="afficherPage('accueil')" id="btn-accueil" class="active">ACCUEIL</a>
+      <a onclick="afficherPage('membre')" id="btn-membre">MEMBRES</a>
+      <a onclick="afficherPage('informations')" id="btn-informations">INFORMATIONS</a>
+      <a onclick="afficherPage('contact')" id="btn-contact">CONTACTS</a>
+    </div>
+
+    <div class="content">
+
+      <div id="accueil" class="page active">
+        <div class="content-header">ACCUEIL</div>
+        <div class="content-body">
+          <p>Considérant l'organisation des différents secteurs d'activités d'artisans ;</p>
+          <p>Considérant la disponibilité des maçons à soutenir les actions de développement de la région de Bouaké ;</p>
+          <p>Considérant la nécessité pour les maçons de mieux s'organiser afin d'instaurer et de maintenir un climat de fraternité et de convivialité entre eux ;</p>
+          <p>Considérant que l'union facilite la solidarité et la cohésion sociale ;</p>
+          <p>Les maçons de Bouaké se sont retrouvés pour créer une association en vue de soutenir les actions de développement de la région de Bouaké gage d'une insertion socioprofessionnelle pérenne.</p>
+          <img src="images/photo.jpg" alt="Photo AMB">
+        </div>
+      </div>
+
+      <div id="informations" class="page">
+        <div class="simple-page">
+          <h2>INFORMATIONS</h2>
+          <p>Considérant l'organisation des différents secteurs d'activités d'artisans ;</p>
+          <p>Considérant la disponibilité des maçons à soutenir les actions de développement de la région de Bouaké ;</p>
+          <p>Considérant la nécessité pour les maçons de mieux s'organiser afin d'instaurer et de maintenir un climat de fraternité et de convivialité entre eux ;</p>
+          <p>Considérant que l'union facilite la solidarité et la cohésion sociale ;</p>
+          <p>Les maçons de Bouaké se sont retrouvés pour créer une association en vue de soutenir les actions de développement de la région de Bouaké gage d'une insertion socioprofessionnelle pérenne.</p>
+          <br>
+          <p>Dans cette optique l'Association des Maçons de Bouaké <b>(A.M.B)</b> offre les prestations ci-dessous :</p>
+          <div class="prestations">
+            <p class="item">Lotissement</p>
+            <p class="item">Conception architecturale</p>
+            <p class="item">Réalisation de bâtiment résidentiel commerciaux et publique</p>
+            <p class="item">Rénovation complète</p>
+            <p class="item">Œuvre d'arts, aménagement urbain</p>
+            <p class="item">Suivi de chantier</p>
+            <p class="item">Etude technique et expertise</p>
+            <p class="item">Formation</p>
+            <p class="item">Conseil</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="contact" class="page">
+        <div class="simple-page">
+          <h2>CONTACTS</h2>
+          <table class="contact-table">
+            <tr>
+              <th style="width:25%;">SIÈGE :</th>
+              <th style="width:25%;">TÉLÉPHONE :</th>
+              <th style="width:25%;">WHATSAPP :</th>
+              <th style="width:25%;">EMAIL :</th>
+            </tr>
+            <tr>
+              <td>BOUAKE BELLEVILLE 2</td>
+              <td>√ 07-07-38-46-88<br>√ 05-06-53-66-41<br>√ 01-72-82-25-68<br>√ 05-94-63-70-68</td>
+              <td>√ 07-07-38-46-88<br>√ 05-06-53-66-41<br>√ 01-72-82-25-68</td>
+              <td><!-- Ajoute ton email ici --></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- PAGE MEMBRE AVEC CONNEXION MULTIPLE -->
+      <div id="membre" class="page">
+        <div class="simple-page">
+          <h2>ESPACE MEMBRES</h2>
+          <form onsubmit="return false;">
+            <label>Nom d'utilisateur :</label><br>
+            <input type="text" id="username" style="width:100%; padding:8px; margin:10px 0;"><br>
+            <label>Mot de passe :</label><br>
+            <input type="password" id="password" style="width:100%; padding:8px; margin:10px 0;"><br>
+            <button type="button" class="btn" onclick="connexion()">Se connecter</button>
+          </form>
+
+          <p id="msg-erreur" class="error">Nom d'utilisateur ou mot de passe incorrect!</p>
+          <p id="msg-success" class="success">Connexion réussie!</p>
+
+          <button type="button" class="btn" id="btn-liste" style="display:none;" onclick="afficherPage('liste-membres')">Voir la liste des membres</button>
+        </div>
+      </div>
+
+      <!-- PAGE LISTE MEMBRES MASQUEE ET PROTEGEE -->
+      <div id="liste-membres" class="page">
+        <div class="simple-page">
+          <div id="welcome-msg" class="welcome"></div>
+
+          <h2>LISTE DES MEMBRES AMB</h2>
+
+          <table class="membre-table" id="table-membres">
+            <tr>
+              <th>N°</th>
+              <th>PHOTO</th>
+              <th>NOM & PRÉNOMS</th>
+              <th>SPÉCIALITÉ</th>
+              <th>TÉLÉPHONE</th>
+            </tr>
+            <!-- Les lignes seront générées par JS -->
+          </table>
+
+          <!-- BOUTONS ADMIN -->
+          <button type="button" class="btn btn-vert" id="btn-ajouter" style="display:none;" onclick="toggleFormAjout()">+ Ajouter membre</button>
+          <button type="button" class="btn btn-bleu" id="btn-gerer" style="display:none;" onclick="toggleListeComptes()">Gérer les comptes</button>
+
+          <!-- FORMULAIRE AJOUT MEMBRE AVEC PHOTO -->
+          <div id="form-ajout" class="form-ajout">
+            <h3>NOUVEAU MEMBRE</h3>
+            <label>Nom d'utilisateur :</label><br>
+            <input type="text" id="new-user" style="width:100%; padding:8px; margin:5px 0;"><br>
+            <label>Mot de passe :</label><br>
+            <input type="text" id="new-pass" style="width:100%; padding:8px; margin:5px 0;"><br>
+            <label>Nom & Prénoms affichés :</label><br>
+            <input type="text" id="new-nom" style="width:100%; padding:8px; margin:5px 0;"><br>
+            <label>Spécialité :</label><br>
+            <input type="text" id="new-specialite" style="width:100%; padding:8px; margin:5px 0;"><br>
+            <label>Téléphone :</label><br>
+            <input type="text" id="new-tel" style="width:100%; padding:8px; margin:5px 0;"><br>
+            <label>Photo :</label><br>
+            <input type="file" id="new-photo" accept="image/*" onchange="previewImage(event)" style="margin:5px 0;"><br>
+            <img id="preview" class="preview-photo"><br>
+            <button type="button" class="btn btn-vert" onclick="ajouterMembre()">Enregistrer</button>
+            <button type="button" class="btn btn-rouge" onclick="toggleFormAjout()">Annuler</button>
+            <p id="msg-ajout" class="success" style="margin-top:10px;"></p>
+          </div>
+
+          <!-- LISTE COMPTES AVEC SUPPRESSION -->
+          <div id="liste-comptes" class="liste-comptes">
+            <h3>GESTION DES COMPTES</h3>
+            <div id="contenu-comptes"></div>
+            <button type="button" class="btn btn-rouge" onclick="toggleListeComptes()">Fermer</button>
+          </div>
+
+          <button type="button" class="btn" onclick="deconnexion()">Se déconnecter</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 8 PARTENAIRES AVEC TES LOGOS -->
+    <div class="sidebar-right">
+      <h3>PATINAIRES</h3>
+      <div class="partner-box"><p>Logo 1</p><img src="attachment://An9zozTCYAn_NxbzuhO1TGraX0QZkibK3JB4X2Gip9F7NY1gpbvycCYDrK-erUshlBZ9iTTZd7yw3cYf2ye9C8MsZi__w3stpWe0DGWpCoXsT5iyt4kJfqZ_" alt="Partenaire 1"></div>
+      <div class="partner-box"><p>DGMP</p><img src="attachment://An8-UMqOLUwQ799l1v_pbuU73iNwJYzQQys_MqAfKHXUGp9rBVRFLAJT5-FSgh2sJzOVGA0vSIKO1xXS9R5DSb-fkv1l_IpnD8ZK3BPTE88Roh8cygSLLxUj" alt="DGMP"></div>
+      <div class="partner-box"><p>DAB</p><img src="attachment://An8P_Q9GyeXrKm0YpP-lb1Y_pZf-i6J6LutFFSx8pHUgPfeZDRNA6gVi7Jn9kgODy3eTlhfNyk-oQBCjS3sM93QyNEdI71T6oNIQkwq7uKphHqlIrDNFZwOx" alt="DAB"></div>
+      <div class="partner-box"><p>DIFIN</p><img src="attachment://An_Gdb28PDI_RfC6n6vVMkWrD7tTp6kLbwp8j-j16p6DmA2YDJbKz5jzW9bWA6KtV6Xml6MGx64Bk2hMf6sJqt4ulEqcr84hTKRsSXCfrsAhNLWeTkDFPMJg" alt="DIFIN"></div>
+      <div class="partner-box"><p>AFG BANK</p><img src="attachment://An8V7ozKr1NEeAwf-ja08s2xjQg5FqZTDkYfAW5nP9U6kyCXALeHvToqQGDpks055lTXDSHE4KbCR5KCUdFF1TeiELAgNqNVtqvgnMuAlgsFW-B1IYngoErB" alt="AFG BANK"></div>
+      <div class="partner-box"><p>LafargeHolcim / Ciment Bélier</p><img src="attachment://An-FzYXPnii5dp0wGKX9aWga_lTWaU1k4feXAIHRLRMXfksMp81w0ioRBOT2R8u5yakRJ3kM_Xl_8XeX1rsyPt05PEvNlO2D1Bd5HoCnP6s7lzxzvl8J3mQC" alt="LafargeHolcim"></div>
+      <div class="partner-box"><p>CNMCI</p><img src="attachment://An9lCs3QfGZTEHjbFW6u90IatKUza1i9Ky5Z62iDKPvbIjBo0SnxxxvyjNB_yn9yIAW7b-GP4RAeM2YgDbB6LIk8s6r9U65doZCC3s_kXnvs5D4ARb04Ekz9" alt="CNMCI"></div>
+      <div class="partner-box"><p>Partenaire 8</p><img src="images/partenaire8.png" alt="Partenaire 8"></div>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2026 Association des Maçons de Bouaké - Tous droits réservés
+  </footer>
+
+  <script>
+    let connecte = false;
+    let utilisateurConnecte = "";
+    let estAdmin = false;
+    let photoTemp = ""; // Stocke la photo en base64
+
+    let COMPTES = JSON.parse(localStorage.getItem('comptesAMB')) || [
+      {user: "admin", pass: "1234", nom: "Administrateur AMB", specialite: "Admin", tel: "-", photo: ""},
+      {user: "koffi", pass: "koffi2026", nom: "KOUAME KOFFI", specialite: "Maçonnerie", tel: "07-07-38-46-88", photo: ""},
+      {user: "mamadou", pass: "traore2026", nom: "TRAORE MAMADOU", specialite: "Carrelage", tel: "05-06-53-66-41", photo: ""},
+      {user: "siaka", pass: "diabate2026", nom: "DIABATE SIAKA", specialite: "Coffrage", tel: "01-72-82-25-68", photo: ""}
+    ];
+
+    function sauvegarderComptes() {
+      localStorage.setItem('comptesAMB', JSON.stringify(COMPTES));
+    }
+
+    function afficherPage(pageId) {
+      if(pageId === 'liste-membres' &&!connecte) {
+        alert('Veuillez vous connecter d\'abord!');
+        afficherPage('membre');
+        return;
+      }
+
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.querySelectorAll('.sidebar-left a').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+
+      if(['accueil','membre','informations','contact'].includes(pageId)) {
+        document.getElementById('btn-' + pageId).classList.add('active');
+      }
+
+      if(pageId === 'liste-membres' && connecte) {
+        document.getElementById('welcome-msg').innerHTML = 'Bienvenue ' + utilisateurConnecte + ' | Vous êtes connecté';
+        document.getElementById('btn-ajouter').style.display = estAdmin? 'inline-block' : 'none';
+        document.getElementById('btn-gerer').style.display = estAdmin? 'inline-block' : 'none';
+        afficherTableauMembres(); // Génère le tableau avec photos
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    function afficherTableauMembres() {
+      const table = document.getElementById('table-membres');
+      // Garde l'en-tête, supprime le reste
+      while(table.rows.length > 1) table.deleteRow(1);
+
+      COMPTES.filter(c => c.user!== 'admin').forEach((c, i) => {
+        const row = table.insertRow();
+        row.innerHTML = `
+          <td>${i+1}</td>
+          <td>${c.photo? `<img src="${c.photo}" class="photo-membre">` : 'Pas de photo'}</td>
+          <td>${c.nom}</td>
+          <td>${c.specialite || '-'}</td>
+          <td>${c.tel || '-'}</td>
+        `;
+      });
+    }
+
+    function connexion() {
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value;
+      const erreur = document.getElementById('msg-erreur');
+      const success = document.getElementById('msg-success');
+      const btnListe = document.getElementById('btn-liste');
+
+      const compte = COMPTES.find(c => c.user === user && c.pass === pass);
+
+      if(compte) {
+        connecte = true;
+        utilisateurConnecte = compte.nom;
+        estAdmin = (user === "admin");
+        erreur.style.display = 'none';
+        success.style.display = 'block';
+        btnListe.style.display = 'inline-block';
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+      } else {
+        connecte = false;
+        estAdmin = false;
+        utilisateurConnecte = "";
+        success.style.display = 'none';
+        erreur.style.display = 'block';
+        btnListe.style.display = 'none';
+      }
+    }
+
+    function deconnexion() {
+      connecte = false;
+      estAdmin = false;
+      utilisateurConnecte = "";
+      photoTemp = "";
+      document.getElementById('msg-success').style.display = 'none';
+      document.getElementById('btn-liste').style.display = 'none';
+      document.getElementById('form-ajout').style.display = 'none';
+      document.getElementById('liste-comptes').style.display = 'none';
+      afficherPage('membre');
+    }
+
+    function toggleFormAjout() {
+      const form = document.getElementById('form-ajout');
+      form.style.display = form.style.display === 'none'? 'block' : 'none';
+      document.getElementById('msg-ajout').style.display = 'none';
+      document.getElementById('liste-comptes').style.display = 'none';
+      document.getElementById('preview').style.display = 'none';
+      photoTemp = "";
+    }
+
+    function toggleListeComptes() {
+      const liste = document.getElementById('liste-comptes');
+      liste.style.display = liste.style.display === 'none'? 'block' : 'none';
+      document.getElementById('form-ajout').style.display = 'none';
+      if(liste.style.display === 'block') afficherListeComptes();
+    }
+
+    function previewImage(event) {
+      const file = event.target.files[0];
+      const preview = document.getElementById('preview');
+      if(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          photoTemp = e.target.result;
+          preview.src = photoTemp;
+          preview.style.display = 'block';
+        }
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function afficherListeComptes() {
+      const contenu = document.getElementById('contenu-comptes');
+      contenu.innerHTML = '';
+      COMPTES.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'compte-item';
+        div.innerHTML = `
+          <span>${c.photo? `<img src="${c.photo}" style="width:30px;height:30px;border-radius:50%;margin-right:10px;vertical-align:middle;">` : ''}<b>${c.nom}</b> - Login: ${c.user}</span>
+          ${c.user!== 'admin'? `<button class="btn-suppr" onclick="supprimerMembre('${c.user}')">Supprimer</button>` : '<span style="color:green;">Admin</span>'}
+        `;
+        contenu.appendChild(div);
+      });
+    }
+
+    function ajouterMembre() {
+      const user = document.getElementById('new-user').value.trim();
+      const pass = document.getElementById('new-pass').value.trim();
+      const nom = document.getElementById('new-nom').value.trim();
+      const specialite = document.getElementById('new-specialite').value.trim();
+      const tel = document.getElementById('new-tel').value.trim();
+      const msg = document.getElementById('msg-ajout');
+
+      if(!user ||!pass ||!nom) {
+        msg.innerHTML = "Nom d'utilisateur, mot de passe et nom obligatoires!";
+        msg.style.color = "red";
+        msg.style.display = "block";
+        return;
+      }
+
+      if(COMPTES.find(c => c.user === user)) {
+        msg.innerHTML = "Ce nom d'utilisateur existe déjà!";
+        msg.style.color = "red";
+        msg.style.display = "block";
+        return;
+      }
+
+      COMPTES.push({user: user, pass: pass, nom: nom, specialite: specialite, tel: tel, photo: photoTemp});
+      sauvegarderComptes();
+
+      msg.innerHTML = "Membre ajouté avec succès! Login: " + user + " / " + pass;
+      msg.style.color = "green";
+      msg.style.display = "block";
+
+      document.getElementById('new-user').value = '';
+      document.getElementById('new-pass').value = '';
+      document.getElementById('new-nom').value = '';
+      document.getElementById('new-specialite').value = '';
+      document.getElementById('new-tel').value = '';
+      document.getElementById('new-photo').value = '';
+      document.getElementById('preview').style.display = 'none';
+      photoTemp = "";
+    }
+
+    function supprimerMembre(user) {
+      if(confirm('Supprimer le compte ' + user + '?')) {
+        COMPTES = COMPTES.filter(c => c.user!== user);
+        sauvegarderComptes();
+        afficherListeComptes();
+        afficherTableauMembres();
+        alert('Compte supprimé!');
+      }
+    }
+  </script>
+</body>
+</html>
